@@ -18,3 +18,12 @@ target_include_directories(netifacescpp INTERFACE include/)
 
 add_executable(list_all examples/list_all.cc)
 target_link_libraries(list_all netifacescpp)
+
+include(CTest)
+if(BUILD_TESTING)
+    foreach(header basic_types provider netifaces)
+        add_executable(test_include_${header} tests/include_${header}.cc)
+        target_link_libraries(test_include_${header} netifacescpp)
+        add_test(NAME include_${header} COMMAND test_include_${header})
+    endforeach()
+endif()
