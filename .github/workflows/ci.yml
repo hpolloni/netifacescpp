@@ -66,11 +66,25 @@ jobs:
             cxx: clang++
 
     env:
-      CC: ${{ matrix.cc }}
-      CXX: ${{ matrix.cxx }}
+      ASAN_OPTIONS: halt_on_error=1
+      UBSAN_OPTIONS: print_stacktrace=1:halt_on_error=1
 
     steps:
       - uses: actions/checkout@v7
 
-      - name: Run sanitizer checks
-        run: ./scripts/check_sanitizers.sh
+      - name: Configure
+        run: >
+          cmake -S . -B build
+          -DNETIFACES_ENABLE_SANITIZERS=ON
+          -DCMAKE_C_COMPILER=${{ matrix.cc }}
+          -DCMAKE_CXX_COMPILER=${{ matrix.cxx }}
+          -DCMAKE_CXX_FLAGS="-Wall -Wextra -Wpedantic -Werror"
+
+      - name: Build
+        run: cmake --build build --parallel
+
+      - name: Run tests
+        run: ctest --test-dir build --output-on-failure
+
+      - name: Run example
+        run: ./build/list_all
