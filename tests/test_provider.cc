@@ -62,10 +62,6 @@ int main() {
 
     sockaddr_storage unknown{};
     unknown.ss_family = static_cast<sa_family_t>(AF_UNSPEC);
-    expect(internal::socklen(nullptr) == 0, "socklen rejects null");
-    expect(
-        internal::socklen(reinterpret_cast<const sockaddr*>(&unknown)) == 0,
-        "socklen for unsupported family is zero");
 
     const auto unknownAddress = internal::convertToAddress(reinterpret_cast<const sockaddr*>(&unknown));
     expect(unknownAddress.proto() == NetworkProto::UNKNOWN, "unknown family converts to UNKNOWN");

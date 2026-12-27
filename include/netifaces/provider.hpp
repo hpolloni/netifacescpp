@@ -7,6 +7,7 @@
 #ifndef NETIFACES_PROVIDER_HPP
 #define NETIFACES_PROVIDER_HPP
 
+#include <cassert>
 #include <cstddef>
 #include <string>
 #include <unordered_map>
@@ -59,6 +60,7 @@ namespace netifaces {
             }
 
             inline socklen_t socklen(const sockaddr* sa) {
+                assert(sa != nullptr && "sockaddr must not be null");
                 if (sa == nullptr) {
                     return 0;
                 }
@@ -73,6 +75,7 @@ namespace netifaces {
                         return sizeof(sockaddr_dl);
 #endif
                     default:
+                        assert(false && "unsupported sockaddr family");
                         return 0;
                 }
             }
