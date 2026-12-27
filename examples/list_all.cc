@@ -5,7 +5,7 @@
 #include "netifaces/netifaces.hpp"
 #include <iostream>
 
-int main(int argc, char** argv) {
+int main() {
     const auto& interfaces = netifaces::interfaces();
     for (const auto& interface : interfaces) {
         std::cout << interface.name() << std::endl;
