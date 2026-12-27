@@ -7,6 +7,7 @@
 #define NETIFACES_BASIC_TYPES_HPP
 
 #include <string>
+#include <utility>
 #include <vector>
 
 namespace netifaces {

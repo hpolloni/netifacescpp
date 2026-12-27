@@ -6,6 +6,7 @@
 #ifndef NETIFACES_HPP
 #define NETIFACES_HPP
 
+#include <ostream>
 #include <string>
 
 #include "basic_types.hpp"
