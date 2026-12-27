@@ -1,0 +1,14 @@
+name: Consumer
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  consumer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Check standalone consumer with copied include directory
+        run: CXX=g++ ./tests/check_consumer.sh
