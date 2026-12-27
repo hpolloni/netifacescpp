@@ -26,4 +26,8 @@ if(BUILD_TESTING)
         target_link_libraries(test_include_${header} netifacescpp)
         add_test(NAME include_${header} COMMAND test_include_${header})
     endforeach()
+
+    add_executable(test_provider tests/test_provider.cc)
+    target_link_libraries(test_provider netifacescpp)
+    add_test(NAME provider_logic COMMAND test_provider)
 endif()
