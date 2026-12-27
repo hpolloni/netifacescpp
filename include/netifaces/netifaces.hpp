@@ -28,6 +28,7 @@ inline std::string to_string(const netifaces::NetworkProto& proto) {
         case netifaces::NetworkProto::UNKNOWN:
             return "UNKNOWN";
     }
+    return "UNKNOWN";
 }
 
 inline std::ostream& operator<<(std::ostream& os, const netifaces::NetworkProto& proto) {
