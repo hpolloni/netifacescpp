@@ -22,52 +22,16 @@ jobs:
 
       - name: Install coverage tools
         run: |
-          python3 -m pip install --user gcovr==8.9 diff-cover==12.0.0
+          python3 -m pip install --user -r requirements-dev.txt
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
 
-      - name: Configure
-        run: >
-          cmake -S . -B build-coverage
-          -DCMAKE_C_COMPILER=gcc
-          -DCMAKE_CXX_COMPILER=g++
-          -DCMAKE_BUILD_TYPE=Debug
-          -DCMAKE_CXX_FLAGS="--coverage -O0 -g -Wall -Wextra -Wpedantic -Werror"
-          -DCMAKE_EXE_LINKER_FLAGS="--coverage"
-
-      - name: Build
-        run: cmake --build build-coverage --parallel
-
-      - name: Run tests
-        run: ctest --test-dir build-coverage --output-on-failure
-
-      - name: Generate coverage XML
-        run: |
-          gcovr --root . \
-            --filter 'include/' \
-            --xml coverage.xml \
-            --print-summary \
-            build-coverage
-
-      - name: Check changed-line coverage
+      - name: Fetch base branch
         if: github.event_name == 'pull_request'
         env:
           BASE_REF: ${{ github.base_ref }}
-        run: |
-          git fetch --no-tags origin "refs/heads/${BASE_REF}:refs/remotes/origin/${BASE_REF}"
-          set +e
-          diff-cover coverage.xml \
-            --compare-branch "origin/${BASE_REF}" \
-            --fail-under 80 \
-            --format markdown:coverage-diff.md
-          status=$?
-          set -e
-          {
-            echo "## Changed-line coverage"
-            echo
-            if [ -f coverage-diff.md ]; then
-              cat coverage-diff.md
-            else
-              echo "diff-cover did not produce a markdown report."
-            fi
-          } >> "$GITHUB_STEP_SUMMARY"
-          exit "$status"
+        run: git fetch --no-tags origin "refs/heads/${BASE_REF}:refs/remotes/origin/${BASE_REF}"
+
+      - name: Check coverage
+        env:
+          DIFF_BASE: ${{ github.event_name == 'pull_request' && format('origin/{0}', github.base_ref) || '' }}
+        run: scripts/check_coverage.sh
