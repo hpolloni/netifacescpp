@@ -21,7 +21,7 @@ jobs:
             compiler: clang
             cc: clang
             cxx: clang++
-          - os: macos-latest
+          - os: macos-15
             compiler: clang
             cc: clang
             cxx: clang++
