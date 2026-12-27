@@ -1,7 +1,7 @@
 # Copyright (c) 2019 - Herman Polloni.
 # This code is licensed under MIT license (see LICENSE for details)
 
-cmake_minimum_required (VERSION 2.8.11)
+cmake_minimum_required (VERSION 3.5)
 
 project(netifacescpp)
 
