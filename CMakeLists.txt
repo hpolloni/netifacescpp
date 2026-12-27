@@ -7,6 +7,15 @@ project(netifacescpp)
 
 set(CMAKE_CXX_STANDARD 14)
 
+option(NETIFACES_ENABLE_SANITIZERS "Enable AddressSanitizer and UndefinedBehaviorSanitizer" OFF)
+if(NETIFACES_ENABLE_SANITIZERS)
+    set(NETIFACES_SANITIZER_FLAGS "-fsanitize=address,undefined -fno-omit-frame-pointer -fno-sanitize-recover=all -g")
+    set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} ${NETIFACES_SANITIZER_FLAGS}")
+    set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -fsanitize=address,undefined")
+    set(CMAKE_SHARED_LINKER_FLAGS "${CMAKE_SHARED_LINKER_FLAGS} -fsanitize=address,undefined")
+    set(CMAKE_MODULE_LINKER_FLAGS "${CMAKE_MODULE_LINKER_FLAGS} -fsanitize=address,undefined")
+endif()
+
 find_program(clang_tidy "clang-tidy")
 if(clang_tidy)
     message("Clang-tidy found in ${clang_tidy}")
