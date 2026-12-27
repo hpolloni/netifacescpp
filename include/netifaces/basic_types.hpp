@@ -19,7 +19,7 @@ namespace netifaces {
         NetworkProto proto_;
     public:
         NetworkAddress(NetworkProto proto, const std::string& str)
-            : proto_(proto), str_(str) {}
+            : str_(str), proto_(proto) {}
 
         NetworkProto proto() const {
             return proto_;
