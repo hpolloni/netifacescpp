@@ -31,3 +31,23 @@ if(BUILD_TESTING)
     target_link_libraries(test_provider netifacescpp)
     add_test(NAME provider_logic COMMAND test_provider)
 endif()
+
+option(NETIFACES_ENABLE_COVERAGE "Enable GCC/Clang coverage instrumentation" OFF)
+if(NETIFACES_ENABLE_COVERAGE)
+    if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+        set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} --coverage -O0 -g")
+        set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} --coverage")
+    else()
+        message(FATAL_ERROR "NETIFACES_ENABLE_COVERAGE requires GCC or Clang")
+    endif()
+
+    add_custom_target(coverage
+        COMMAND ${CMAKE_COMMAND}
+            -DBUILD_DIR=${CMAKE_BINARY_DIR}
+            -DSOURCE_DIR=${CMAKE_SOURCE_DIR}
+            -DCTEST_COMMAND=${CMAKE_CTEST_COMMAND}
+            -P ${CMAKE_SOURCE_DIR}/cmake/RunCoverage.cmake
+        USES_TERMINAL
+        VERBATIM
+    )
+endif()
